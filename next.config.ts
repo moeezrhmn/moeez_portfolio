@@ -1,12 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  output: "standalone",
-
   /**
    * node-postgres opens real TCP sockets and must not be bundled into the
-   * server build. Keeping it external also means it resolves correctly inside
-   * the standalone output that deploy.sh ships.
+   * server build.
    */
   serverExternalPackages: ["pg"],
 
