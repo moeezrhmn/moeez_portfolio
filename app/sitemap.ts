@@ -3,19 +3,22 @@ import { siteConfig } from '@/lib/config';
 
 export const dynamic = 'force-static';
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const base = siteConfig.url;
-  const now = new Date();
+/**
+ * `loc` only. Google ignores `changefreq` and `priority`, and a `lastmod`
+ * stamped with the build time claims every page changed on every deploy,
+ * which teaches crawlers to distrust it. Add `lastmod` back only with a real
+ * per-page date.
+ */
+const paths = [
+  '',
+  '/work',
+  '/services',
+  '/work/catalogue-sync',
+  '/about',
+  '/contact',
+  siteConfig.resume,
+];
 
-  return [
-    { url: base, lastModified: now, changeFrequency: 'monthly', priority: 1 },
-    { url: `${base}/work`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${base}/services`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${base}/work/catalogue-sync`, lastModified: now, changeFrequency: 'yearly', priority: 0.8 },
-    { url: `${base}/about`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${base}/contact`, lastModified: now, changeFrequency: 'yearly', priority: 0.7 },
-    // The PDF is replaced in Drive without a deploy, so it changes more often
-    // than the build that stamps `lastModified`.
-    { url: `${base}${siteConfig.resume}`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
-  ];
+export default function sitemap(): MetadataRoute.Sitemap {
+  return paths.map((path) => ({ url: `${siteConfig.url}${path}` }));
 }
